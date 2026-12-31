@@ -43,7 +43,6 @@
     "simple-git-hooks": "^2.14.0"
   },
   "dependencies": {
-    "@kristjan.esperanto/leaflet-language-selector": "^3.4.0",
     "chart.js": "^4.6.1",
     "email-validator": "^2.0.4",
     "leaflet": "^2.0.0-beta.5",
