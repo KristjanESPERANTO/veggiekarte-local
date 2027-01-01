@@ -1,5 +1,6 @@
 /* eslint-disable camelcase */
 import { clearInflightNominatim, getInflightNominatim, getMemoryNominatim, getPersistentNominatim, setInflightNominatim, setMemoryNominatim, setPersistentNominatim } from "./popup-cache.js";
+import { getPlaceName, getPlaceOriginalName } from "./place-name.js";
 import { getUserLanguage, t } from "./i18n.js";
 import { iconToEmoji } from "./veggiemap-icons.js";
 import opening_hours from "opening_hours";
@@ -357,9 +358,17 @@ export function calculatePopup(element) {
   const heading = document.createElement("div");
   heading.className = "map-popup-heading";
   const emoji = iconToEmoji[feature.properties.icon] || "";
+  const localizedName = getPlaceName(feature);
   const titleName = document.createElement("span");
   titleName.className = "map-popup-title-name";
-  titleName.textContent = `${emoji} ${feature.properties.name}`;
+  titleName.textContent = `${emoji} ${localizedName}`;
+  const originalName = getPlaceOriginalName(feature);
+  if (originalName) {
+    const originalNameElement = document.createElement("span");
+    originalNameElement.className = "map-popup-original-name";
+    originalNameElement.textContent = originalName;
+    titleName.append(document.createElement("br"), originalNameElement);
+  }
   const catDiv = document.createElement("div");
   catDiv.className = `popup-category ${feature.properties.category}`;
   catDiv.textContent = t(`texts_i18n_${feature.properties.category}`);
@@ -378,7 +387,7 @@ export function calculatePopup(element) {
     evt.preventDefault();
     const url = location.href;
     try {
-      if (navigator.share) { await navigator.share({ title: feature.properties.name, url }); }
+      if (navigator.share) { await navigator.share({ title: localizedName, url }); }
       else {
         await navigator.clipboard.writeText(url);
         shareBtn.textContent = "✓";

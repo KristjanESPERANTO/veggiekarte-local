@@ -751,6 +751,15 @@ a:hover {
   min-width: 0;
 }
 
+.map-popup-original-name {
+  display: block;
+  margin-top: 3px;
+  font-size: 0.6em;
+  font-weight: 400;
+  line-height: 1.25;
+  opacity: 0.72;
+}
+
 .popup-title-actions {
   display: flex;
   flex-shrink: 0;

@@ -1,6 +1,7 @@
 /** @module place-list */
 
 import { DomEvent, DomUtil } from "leaflet";
+import { getPlaceName } from "./place-name.js";
 import { iconToEmoji } from "./veggiemap-icons.js";
 import { t } from "./i18n.js";
 
@@ -104,7 +105,7 @@ export class PlaceList {
 
     this._status.hidden = true;
     const entries = places
-      .sort((placeA, placeB) => collator.compare(placeA.feature.properties.name, placeB.feature.properties.name))
+      .sort((placeA, placeB) => collator.compare(getPlaceName(placeA.feature), getPlaceName(placeB.feature)))
       .map(place => this._updateEntry(place));
     this._placeEntries(entries);
   }
@@ -169,7 +170,8 @@ export class PlaceList {
   }
 
   _createEntry(place) {
-    const { name, icon, category, cuisine } = place.feature.properties;
+    const { icon, category, cuisine } = place.feature.properties;
+    const name = getPlaceName(place.feature);
     const entry = DomUtil.create("li", "place-list-entry");
     const button = DomUtil.create("button", "", entry);
     button.type = "button";
