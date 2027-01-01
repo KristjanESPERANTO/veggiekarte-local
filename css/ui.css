@@ -140,6 +140,12 @@ input {
 
 /* Place search (leaflet-control-geocoder) inside the search card */
 :root .sidebar .search-slot .leaflet-control-geocoder {
+  --leaflet-control-geocoder-background: var(--vk-tint);
+  --leaflet-control-geocoder-color: var(--vk-ink);
+  --leaflet-control-geocoder-muted-color: var(--vk-muted);
+  --leaflet-control-geocoder-error-color: var(--vk-ink);
+  --leaflet-control-geocoder-border-color: var(--vk-line);
+  --leaflet-control-geocoder-hover-background: var(--vk-hover);
   float: none;
   clear: none;
   margin: 0;
@@ -150,7 +156,6 @@ input {
   border: none !important;
   border-radius: 12px;
   box-shadow: none;
-  background: var(--vk-tint) !important;
 }
 
 /* The input's own outline is hidden; the whole field shows the focus instead */

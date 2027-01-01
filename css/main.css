@@ -76,21 +76,12 @@ html[data-control-style="dark"] body {
 }
 
 /* Leaflet controls (zoom, locate, geocoder, etc.) */
-:root.theme-dark .leaflet-bar,
-:root[data-control-style="dark"] .leaflet-bar,
-:root.theme-dark .leaflet-bar,
+:root.theme-dark .leaflet-bar:not(.leaflet-control-geocoder),
+:root[data-control-style="dark"] .leaflet-bar:not(.leaflet-control-geocoder),
+:root.theme-dark .leaflet-bar a,
 :root[data-control-style="dark"] .leaflet-bar a,
 :root.theme-dark .leaflet-control-layers,
-:root[data-control-style="dark"] .leaflet-control-layers,
-:root.theme-dark .leaflet-control-geocoder-form,
-:root[data-control-style="dark"] .leaflet-control-geocoder-form input,
-:root.theme-dark .leaflet-control-geocoder-alternatives,
-:root[data-control-style="dark"] .leaflet-control-geocoder-alternatives,
-:root[data-control-style="dark"] .leaflet-bar,
-:root[data-control-style="dark"] .leaflet-bar a,
-:root[data-control-style="dark"] .leaflet-control-layers,
-:root[data-control-style="dark"] .leaflet-control-geocoder-form input,
-:root[data-control-style="dark"] .leaflet-control-geocoder-alternatives {
+:root[data-control-style="dark"] .leaflet-control-layers {
   background-color: var(--dark-bg-control) !important;
   color: #fff !important;
   border-color: var(--dark-border) !important;
@@ -111,7 +102,17 @@ html[data-control-style="dark"] body {
   background: var(--dark-bg-control) !important;
 }
 
-/* Locate control icon color */
+/* Plugin control colors */
+:root.theme-dark .leaflet-control-geocoder,
+:root[data-control-style="dark"] .leaflet-control-geocoder {
+  --leaflet-control-geocoder-background: var(--dark-bg-control);
+  --leaflet-control-geocoder-color: #fff;
+  --leaflet-control-geocoder-muted-color: var(--dark-text-secondary);
+  --leaflet-control-geocoder-error-color: var(--dark-text-primary);
+  --leaflet-control-geocoder-border-color: var(--dark-border);
+  --leaflet-control-geocoder-hover-background: var(--dark-bg-hover);
+}
+
 :root.theme-dark .leaflet-control-locate,
 :root[data-control-style="dark"] .leaflet-control-locate {
   --locate-control-icon-color: #fff;
@@ -241,36 +242,6 @@ html[data-control-style="dark"] body {
 :root.theme-dark a:hover,
 :root[data-control-style="dark"] a:hover {
   color: var(--dark-accent-blue-hover);
-}
-
-/* Geocoder results */
-:root.theme-dark .leaflet-control-geocoder-alternatives,
-:root[data-control-style="dark"] .leaflet-control-geocoder-alternatives a {
-  color: #fff;
-  background-color: var(--dark-bg-control);
-  border-color: var(--dark-border-subtle);
-}
-
-:root.theme-dark .leaflet-control-geocoder-alternatives,
-:root[data-control-style="dark"] .leaflet-control-geocoder-alternatives a:hover {
-  background-color: var(--dark-bg-elevated);
-}
-
-:root.theme-dark .leaflet-control-geocoder-selected,
-:root[data-control-style="dark"] .leaflet-control-geocoder-selected {
-  background-color: var(--dark-bg-hover) !important;
-}
-
-/* Geocoder (search) control - the icon is a mask in the text color */
-:root.theme-dark .leaflet-control-geocoder-icon,
-:root[data-control-style="dark"] .leaflet-control-geocoder-icon {
-  background-color: var(--dark-bg-control) !important;
-  color: #fff;
-}
-
-:root.theme-dark .leaflet-control-geocoder-icon,
-:root[data-control-style="dark"] .leaflet-control-geocoder-icon:hover {
-  background-color: var(--dark-bg-hover) !important;
 }
 
 /* Info button - white icon in dark mode */
@@ -774,7 +745,7 @@ a:hover {
 }
 
 .leaflet-control-geocoder-icon:hover {
-  background-color: #f4f4f4 !important;
+  background-color: var(--leaflet-control-geocoder-hover-background);
 }
 
 /* Ensure all collapsed Leaflet controls have white background */
