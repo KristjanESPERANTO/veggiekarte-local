@@ -105,7 +105,7 @@ export default {
   leaflet_L_control_locate_distance: "당신은 여기에서 {distance} {unit} 내에 있습니다.",
   leaflet_L_control_zoom_zoom_in: "확대",
   leaflet_L_control_zoom_zoom_out: "축소",
-  leaflet_L_control_languageselector_title: "언어 선택",
+  menu_language_title: "언어 선택",
   themes_light: "밝게",
   themes_dark: "어둡게",
   themes_grayscale: "회색조",

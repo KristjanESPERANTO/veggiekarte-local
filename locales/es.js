@@ -105,7 +105,7 @@ export default {
   leaflet_L_control_locate_distance: "Estás a {distance} {unit} de este punto.",
   leaflet_L_control_zoom_zoom_in: "Acercar",
   leaflet_L_control_zoom_zoom_out: "Alejar",
-  leaflet_L_control_languageselector_title: "Seleccionar idioma",
+  menu_language_title: "Seleccionar idioma",
   themes_light: "Claro",
   themes_dark: "Oscuro",
   themes_grayscale: "Escala de grises",

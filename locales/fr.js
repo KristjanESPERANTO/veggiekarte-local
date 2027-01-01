@@ -105,7 +105,7 @@ export default {
   leaflet_L_control_locate_distance: "Vous êtes au plus {distance} {unit} de ce point.",
   leaflet_L_control_zoom_zoom_in: "zoom avant",
   leaflet_L_control_zoom_zoom_out: "zoom arrière",
-  leaflet_L_control_languageselector_title: "Sélectionner la langue",
+  menu_language_title: "Sélectionner la langue",
   themes_light: "Clair",
   themes_dark: "Sombre",
   themes_grayscale: "Niveaux de gris",

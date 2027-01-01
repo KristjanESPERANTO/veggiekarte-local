@@ -1,6 +1,7 @@
 import { LatLng, Marker } from "leaflet";
 import { getIcon, iconToEmoji } from "./veggiemap-icons.js";
 import { getCategoryForIcon } from "./category-mapping.js";
+import { getPlaceName } from "./place-name.js";
 
 let placeClickHandler = null;
 
@@ -17,7 +18,7 @@ function calculateTooltip(layer) {
   const feature = layer.feature;
   const eIco = feature.properties.icon;
   const span = document.createElement("span");
-  span.textContent = `${iconToEmoji[eIco] || ""} ${feature.properties.name}`;
+  span.textContent = `${iconToEmoji[eIco] || ""} ${getPlaceName(feature)}`;
   return span;
 }
 
@@ -53,7 +54,7 @@ class Place {
 export function createPlaceMarker(place) {
   const { feature } = place;
   const eIco = feature.properties.icon;
-  const eName = feature.properties.name || "Unknown location";
+  const eName = getPlaceName(feature);
   const marker = new Marker(place.getLatLng(), { icon: getIcon(eIco, feature.properties.category) });
   marker.feature = feature;
   marker.bindTooltip(calculateTooltip);

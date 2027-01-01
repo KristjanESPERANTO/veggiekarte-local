@@ -105,7 +105,7 @@ export default {
   leaflet_L_control_locate_distance: "You are within {distance} {unit} from this point.",
   leaflet_L_control_zoom_zoom_in: "Zoom in",
   leaflet_L_control_zoom_zoom_out: "Zoom out",
-  leaflet_L_control_languageselector_title: "Select language",
+  menu_language_title: "Select language",
   themes_light: "Light",
   themes_dark: "Dark",
   themes_grayscale: "Grayscale",

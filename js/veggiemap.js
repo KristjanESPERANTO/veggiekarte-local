@@ -1,4 +1,4 @@
-import { DEFAULT_THEMES, ThemeControl as LeafletThemeControl } from "leaflet-theme-control";
+import { DEFAULT_THEMES, ThemeControl } from "leaflet-theme-control";
 import { DefaultIcon, FullscreenControl, Map, ScaleControl, TileLayer, ZoomControl } from "leaflet";
 import { PlaceClusterLayer, clusterRadiusForZoom } from "./place-cluster-layer.js";
 import { addLanguageResources, getUserLanguage, t } from "./i18n.js";
@@ -21,16 +21,6 @@ import { initUpdateCheck } from "./update-check.js";
  * Progress bar for loading the map: data fetch (0-50%), then clustering and showing the places (50-100%).
  */
 const progress = createProgressController();
-
-const initializeThemeControl = LeafletThemeControl.prototype.initialize;
-delete LeafletThemeControl.prototype.initialize;
-
-class ThemeControl extends LeafletThemeControl {
-  constructor(options) {
-    super(options);
-    initializeThemeControl.call(this, options);
-  }
-}
 
 const DIET_TYPES = ["vegan_only", "vegetarian_only", "vegan_friendly", "vegan_limited", "vegetarian_friendly"];
 
@@ -188,9 +178,6 @@ async function veggiemap() {
   initInfoTutorials();
   if (!pendingMarkerHash) { showInfoOnStartup(); }
 
-  // Load the places and put them on the map
-  veggiemapPopulate(pendingMarkerHash);
-
   // Add hash to the url
   const { syncHash } = createMapHash(map);
 
@@ -315,6 +302,9 @@ async function veggiemap() {
 
   // Restore map position hash when popup closes
   map.on("popupclose", () => { syncHash(); });
+
+  // Load places after all controls and callbacks are ready.
+  veggiemapPopulate(pendingMarkerHash);
 }
 
 /** Find a place by OSM type + id, center the map and show its details. */

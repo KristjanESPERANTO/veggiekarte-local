@@ -105,7 +105,7 @@ export default {
   leaflet_L_control_locate_distance: "Ets a {distance} {unit} d'aquest punt.",
   leaflet_L_control_zoom_zoom_in: "Apropar",
   leaflet_L_control_zoom_zoom_out: "Allunyar",
-  leaflet_L_control_languageselector_title: "Selecciona l'idioma",
+  menu_language_title: "Selecciona l'idioma",
   themes_light: "Clar",
   themes_dark: "Fosc",
   themes_grayscale: "Escala de grisos",

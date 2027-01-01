@@ -79,6 +79,8 @@ OPENING_HOURS_FILE = DATA_DIR / "opening_hours.json"           # opening hours d
 # variables to handle the json data
 stat_data = {}
 
+SUPPORTED_NAME_LANGUAGES = ("ca", "de", "en", "eo", "es", "fi", "fr", "it", "ko", "ru")
+
 # Maps OSM tags to icon names
 # (Emojis are maintained separately in the frontend: js/veggiemap-icons.js)
 TAG_ICON_MAP = {
@@ -494,6 +496,13 @@ def write_data(data):
         # Double quotes could escape code, so we have to replace them:
         name = name.replace('"', '”')
         place_obj["properties"]["name"] = name
+        localized_names = {}
+        for language in SUPPORTED_NAME_LANGUAGES:
+            localized_name = tags.get(f"name:{language}")
+            if localized_name and localized_name.replace('"', '”') != name:
+                localized_names[language] = localized_name.replace('"', '”')
+        if localized_names:
+            place_obj["properties"]["names"] = localized_names
 
         # Print progress
         osm_element_index += 1

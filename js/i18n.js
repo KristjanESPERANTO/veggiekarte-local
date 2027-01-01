@@ -150,14 +150,6 @@ function updateContent() {
     document.locateControl.options.strings.popup = t("leaflet_L_control_locate_distance");
   }
 
-  // Language selector control
-  const langButton = document.querySelector(".leaflet-control-languageselector-button");
-  if (langButton) {
-    const langTitle = t("leaflet_L_control_languageselector_title");
-    langButton.title = langTitle;
-    langButton.setAttribute("aria-label", langTitle);
-  }
-
   // Dark mode control
   if (document.darkModeControl?.link) {
     const darkModeTitle = t("leaflet_L_control_darkMode_title");

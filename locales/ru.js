@@ -105,7 +105,7 @@ export default {
   leaflet_L_control_locate_distance: "Вы находитесь в пределах {distance} {unit} от этой точки.",
   leaflet_L_control_zoom_zoom_in: "Приблизить",
   leaflet_L_control_zoom_zoom_out: "Отдалить",
-  leaflet_L_control_languageselector_title: "Выбрать язык",
+  menu_language_title: "Выбрать язык",
   themes_light: "Светлая",
   themes_dark: "Тёмная",
   themes_grayscale: "Градации серого",

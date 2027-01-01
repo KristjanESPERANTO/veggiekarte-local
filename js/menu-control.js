@@ -102,8 +102,8 @@ export class MenuControl extends Control {
     const menuLabel = t("menu_title");
     this._button.title = menuLabel;
     this._button.setAttribute("aria-label", menuLabel);
-    this._languageTitle.textContent = t("leaflet_L_control_languageselector_title");
-    this._languageList.setAttribute("aria-label", t("leaflet_L_control_languageselector_title"));
+    this._languageTitle.textContent = t("menu_language_title");
+    this._languageList.setAttribute("aria-label", t("menu_language_title"));
     const current = getUserLanguage();
     this._languageButtons.forEach(({ code, button }) => button.setAttribute("aria-pressed", String(code === current)));
     this._infoItem.textContent = t("leaflet_L_control_infoButton_title");
