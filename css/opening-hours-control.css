@@ -3,9 +3,10 @@
 .opening-hours-control-btn {
   width: 30px;
   height: 30px;
-  display: flex !important;
+  display: flex;
   align-items: center;
   justify-content: center;
+  background: #fff;
   text-decoration: none;
   transition: all 0.2s ease;
   cursor: pointer;
@@ -15,11 +16,6 @@
 .opening-hours-control-btn svg {
   width: 20px;
   height: 20px;
-}
-
-/* Light Mode - Verfügbar: background weiß, symbol schwarz */
-.opening-hours-control-btn {
-  background: #fff;
 }
 
 .opening-hours-control-btn circle,
@@ -44,7 +40,7 @@
 
 /* Light Mode - Aktiv: background grün, symbol schwarz */
 .opening-hours-control-btn.active {
-  background: #4caf50 !important;
+  background: #4caf50;
   border-color: #45a049;
 }
 
@@ -98,7 +94,7 @@
 /* Dark Mode - Aktiv: background grün, symbol weiß */
 :root.theme-dark .opening-hours-control-btn.active,
 :root[data-control-style="dark"] .opening-hours-control-btn.active {
-  background: #4caf50 !important;
+  background: #4caf50;
   border-color: #45a049;
 }
 

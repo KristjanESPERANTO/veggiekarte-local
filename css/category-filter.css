@@ -4,7 +4,7 @@
 .category-filter-btn {
   width: 30px;
   height: 30px;
-  display: flex !important;
+  display: flex;
   align-items: center;
   justify-content: center;
   background: #fff;

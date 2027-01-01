@@ -69,7 +69,7 @@ body {
 /* Body and general background */
 html.theme-dark,
 html[data-control-style="dark"],
-html.theme-dark,
+html.theme-dark body,
 html[data-control-style="dark"] body {
   background-color: var(--dark-bg-primary);
   color: var(--dark-text-primary);
@@ -762,7 +762,6 @@ a:hover {
   font-size: 16px;
   padding: 6px 10px;
   color: #2e7d32;
-  text-decoration: none !important;
   border-radius: 6px;
   transition: all 0.2s ease;
   background: rgb(46 125 50 / 8%);
@@ -772,9 +771,13 @@ a:hover {
 .popup-action-button:hover {
   color: #fff;
   background: #2e7d32;
-  text-decoration: none !important;
   border-radius: 6px;
   transform: scale(1.05);
+}
+
+.leaflet-container a.popup-action-button,
+.leaflet-container a.popup-action-button:hover {
+  text-decoration: none;
 }
 
 .popupflex-container {
