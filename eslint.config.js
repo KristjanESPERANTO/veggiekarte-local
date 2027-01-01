@@ -47,7 +47,6 @@ export default defineConfig([
     rules: {
       "@stylistic/comma-dangle": ["error", "never"],
       "@stylistic/dot-location": ["error", "property"],
-      "@stylistic/function-call-argument-newline": ["error", "consistent"],
       "@stylistic/indent": ["error", 2],
       "@stylistic/max-statements-per-line": ["error", { max: 2 }],
       "@stylistic/quotes": ["error", "double"],
