@@ -105,7 +105,7 @@ export default {
   leaflet_L_control_locate_distance: "Olet korkeintaan {distance} {unit} päässä tästä pisteestä.",
   leaflet_L_control_zoom_zoom_in: "Lähennä",
   leaflet_L_control_zoom_zoom_out: "Loitonna",
-  leaflet_L_control_languageselector_title: "Valitse kieli",
+  menu_language_title: "Valitse kieli",
   themes_light: "Vaalea",
   themes_dark: "Tumma",
   themes_grayscale: "Harmaasävy",

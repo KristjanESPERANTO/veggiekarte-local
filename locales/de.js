@@ -105,7 +105,7 @@ export default {
   leaflet_L_control_locate_distance: "Du befindest dich maximal {distance} {unit} entfernt von diesem Punkt.",
   leaflet_L_control_zoom_zoom_in: "hineinzoomen",
   leaflet_L_control_zoom_zoom_out: "herauszoomen",
-  leaflet_L_control_languageselector_title: "Sprache auswählen",
+  menu_language_title: "Sprache auswählen",
   themes_light: "Hell",
   themes_dark: "Dunkel",
   themes_grayscale: "Graustufen",

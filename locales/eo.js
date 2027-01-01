@@ -105,7 +105,7 @@ export default {
   leaflet_L_control_locate_distance: "Vi estas ene de {distance} {unit} de ĉi tiu punkto.",
   leaflet_L_control_zoom_zoom_in: "zomi",
   leaflet_L_control_zoom_zoom_out: "malzomi",
-  leaflet_L_control_languageselector_title: "Elektu lingvon",
+  menu_language_title: "Elektu lingvon",
   themes_light: "Hela",
   themes_dark: "Malhela",
   themes_grayscale: "Grizskalo",
