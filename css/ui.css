@@ -153,7 +153,7 @@ input {
   align-items: center;
   width: 100%;
   min-height: 44px;
-  border: none !important;
+  border: none;
   border-radius: 12px;
   box-shadow: none;
 }
@@ -168,14 +168,14 @@ input {
   width: 40px;
   height: 44px;
   border-radius: 12px 0 0 12px;
-  background-color: transparent !important;
+  background-color: transparent;
 }
 
 :root .sidebar .search-slot .leaflet-control-geocoder-form {
   flex: 1;
   min-width: 0;
   display: block;
-  background: transparent !important;
+  background: transparent;
 }
 
 :root .sidebar .search-slot .leaflet-control-geocoder-form input {
@@ -185,7 +185,7 @@ input {
   padding: 0 10px 0 0;
   font-size: 15px;
   color: var(--vk-ink);
-  background: transparent !important;
+  background: transparent;
   outline: none;
 }
 
@@ -203,8 +203,8 @@ input {
   width: auto;
   margin: 0;
   padding: 6px 0;
-  background: var(--vk-surface) !important;
-  color: var(--vk-ink) !important;
+  background: var(--vk-surface);
+  color: var(--vk-ink);
   border-radius: 12px;
   box-shadow: var(--vk-shadow);
 }
@@ -746,26 +746,26 @@ body.is-updating .chip {
 
 :root .leaflet-right .leaflet-bar,
 :root .leaflet-control-theme {
-  border: none !important;
-  border-radius: 14px !important;
+  border: none;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: var(--vk-shadow) !important;
-  background: var(--vk-surface) !important;
+  box-shadow: var(--vk-shadow);
+  background: var(--vk-surface);
 }
 
 :root .leaflet-right .leaflet-bar a,
 :root .leaflet-control-theme-button,
 .menu-button {
-  width: 44px !important;
-  height: 44px !important;
-  line-height: 44px !important;
-  display: flex !important;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  display: flex;
   align-items: center;
   justify-content: center;
-  border: none !important;
-  border-radius: 0 !important;
-  background-color: var(--vk-surface) !important;
-  color: var(--vk-ink) !important;
+  border: none;
+  border-radius: 0;
+  background-color: var(--vk-surface);
+  color: var(--vk-ink);
   font-size: 22px;
   cursor: pointer;
 }
@@ -773,15 +773,15 @@ body.is-updating .chip {
 :root .leaflet-right .leaflet-bar a:hover,
 :root .leaflet-control-theme-button:hover,
 .menu-button:hover {
-  background-color: var(--vk-hover) !important;
+  background-color: var(--vk-hover);
 }
 
 :root .leaflet-control-zoom-in {
-  border-bottom: 1px solid var(--vk-line) !important;
+  border-bottom: 1px solid var(--vk-line);
 }
 
 :root .leaflet-right .leaflet-bar a.leaflet-disabled {
-  color: var(--vk-muted) !important;
+  color: var(--vk-muted);
   opacity: 0.6;
 }
 
@@ -796,7 +796,7 @@ body.is-updating .chip {
 }
 
 .menu-button {
-  border-radius: 14px !important;
+  border-radius: 14px;
   box-shadow: var(--vk-shadow);
 }
 
@@ -833,8 +833,8 @@ body.is-updating .chip {
   gap: 4px;
 }
 
-.menu-language,
-.menu-item {
+.menu-control .menu-panel .menu-language,
+.menu-control .menu-panel .menu-item {
   display: flex;
   align-items: center;
   min-height: 40px;
@@ -842,11 +842,11 @@ body.is-updating .chip {
   border: none;
   border-radius: 10px;
   background: none;
-  color: var(--vk-ink) !important;
+  color: var(--vk-ink);
   font: inherit;
   font-size: 14px;
   text-align: left;
-  text-decoration: none !important;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -860,9 +860,9 @@ body.is-updating .chip {
   background: var(--vk-hover);
 }
 
-.menu-language[aria-pressed="true"] {
+.menu-control .menu-panel .menu-language[aria-pressed="true"] {
   background: var(--vk-accent-soft);
-  color: var(--vk-accent-strong) !important;
+  color: var(--vk-accent-strong);
   font-weight: 600;
 }
 
@@ -1126,14 +1126,12 @@ body.is-updating .chip {
 }
 
 /* Attribution in dark mode: solid background so the links stay readable over the map */
-:root.theme-dark .leaflet-container .leaflet-control-attribution,
-:root[data-control-style="dark"] .leaflet-container .leaflet-control-attribution {
+:is(:root.theme-dark, :root[data-control-style="dark"]) .leaflet-container .leaflet-control-attribution {
   background-color: rgb(30 38 34 / 92%);
   color: var(--vk-ink);
 }
 
-:root.theme-dark .leaflet-container .leaflet-control-attribution a,
-:root[data-control-style="dark"] .leaflet-container .leaflet-control-attribution a {
+:is(:root.theme-dark, :root[data-control-style="dark"]) .leaflet-container .leaflet-control-attribution a {
   color: var(--vk-accent-strong);
 }
 

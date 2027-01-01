@@ -75,36 +75,15 @@ html[data-control-style="dark"] body {
   color: var(--dark-text-primary);
 }
 
-/* Leaflet controls (zoom, locate, geocoder, etc.) */
-:root.theme-dark .leaflet-bar:not(.leaflet-control-geocoder),
-:root[data-control-style="dark"] .leaflet-bar:not(.leaflet-control-geocoder),
-:root.theme-dark .leaflet-bar a,
-:root[data-control-style="dark"] .leaflet-bar a,
-:root.theme-dark .leaflet-control-layers,
-:root[data-control-style="dark"] .leaflet-control-layers {
-  background-color: var(--dark-bg-control) !important;
-  color: #fff !important;
-  border-color: var(--dark-border) !important;
-}
-
-:root.theme-dark .leaflet-bar a:hover,
-:root[data-control-style="dark"] .leaflet-bar a:hover {
-  background-color: var(--dark-bg-hover) !important;
-  text-decoration: none !important;
-}
-
-/* Override theme control button to match other Leaflet controls */
-.leaflet-control-theme-button {
-  background: #fff !important;
-}
-
-:root[data-control-style="dark"] .leaflet-control-theme-button {
-  background: var(--dark-bg-control) !important;
+/* Layers control */
+:is(:root.theme-dark, :root[data-control-style="dark"]) .leaflet-control-layers {
+  background-color: var(--dark-bg-control);
+  color: #fff;
+  border-color: var(--dark-border);
 }
 
 /* Plugin control colors */
-:root.theme-dark .leaflet-control-geocoder,
-:root[data-control-style="dark"] .leaflet-control-geocoder {
+:is(:root.theme-dark, :root[data-control-style="dark"]) .leaflet-control-geocoder {
   --leaflet-control-geocoder-background: var(--dark-bg-control);
   --leaflet-control-geocoder-color: #fff;
   --leaflet-control-geocoder-muted-color: var(--dark-text-secondary);
@@ -113,8 +92,7 @@ html[data-control-style="dark"] body {
   --leaflet-control-geocoder-hover-background: var(--dark-bg-hover);
 }
 
-:root.theme-dark .leaflet-control-locate,
-:root[data-control-style="dark"] .leaflet-control-locate {
+:is(:root.theme-dark, :root[data-control-style="dark"]) .leaflet-control-locate {
   --locate-control-icon-color: #fff;
 }
 
@@ -129,18 +107,6 @@ html[data-control-style="dark"] body {
 
 :root.theme-dark .leaflet-popup-content-wrapper,
 :root[data-control-style="dark"] .leaflet-popup-content-wrapper a {
-  color: var(--dark-accent-blue);
-}
-
-/* Attribution */
-:root.theme-dark .leaflet-control-attribution,
-:root[data-control-style="dark"] .leaflet-control-attribution {
-  background-color: rgba(58, 58, 58, 0.8);
-  color: #fff;
-}
-
-:root.theme-dark .leaflet-control-attribution,
-:root[data-control-style="dark"] .leaflet-control-attribution a {
   color: var(--dark-accent-blue);
 }
 
@@ -251,11 +217,6 @@ html[data-control-style="dark"] body {
 }
 
 /* ===== End Dark Mode Styles ===== */
-
-/* General leaflet controls - remove text decoration on hover */
-.leaflet-bar a:hover {
-  text-decoration: none !important;
-}
 
 body {
   margin: 0;
@@ -748,14 +709,11 @@ a:hover {
   background-color: var(--leaflet-control-geocoder-hover-background);
 }
 
-/* Ensure all collapsed Leaflet controls have white background */
-.leaflet-bar a,
-.leaflet-control-zoom a,
+/* Layer button: Adjust the size to the other buttons. */
 .leaflet-control-layers-toggle {
-  background-color: #fff !important;
+  background-color: #fff;
 }
 
-/* Layer button: Adjust the size to the other buttons. */
 .leaflet-touch .leaflet-control-layers-toggle {
   background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNiIgaGVpZ2h0PSIyNiI+PHBhdGggZmlsbD0iI2I5YjliOSIgZD0ibS4wMzIgMTcuMDU2IDEzLTggMTMgOC0xMyA4eiIvPjxwYXRoIGZpbGw9IiM3MzczNzMiIGQ9Im0uMDMyIDE3LjA1Ni0uMDMyLjkzIDEzIDggMTMtOCAuMDMyLS45My0xMyA4eiIvPjxwYXRoIGZpbGw9IiNjZGNkY2QiIGQ9Im0wIDEzLjA3NiAxMy04IDEzIDgtMTMgOHoiLz48cGF0aCBmaWxsPSIjNzM3MzczIiBkPSJNMCAxMy4wNzZ2LjkxbDEzIDggMTMtOHYtLjkxbC0xMyA4eiIvPjxwYXRoIGZpbGw9IiNlOWU5ZTkiIGZpbGwtb3BhY2l0eT0iLjU4NSIgc3Ryb2tlPSIjNzk3OTc5IiBzdHJva2Utd2lkdGg9Ii4xIiBkPSJtMCA4Ljk4NiAxMy04IDEzIDgtMTMgOC0xMy04Ii8+PHBhdGggZmlsbD0iIzczNzM3MyIgZD0iTTAgOC45ODZ2MWwxMyA4IDEzLTh2LTFsLTEzIDh6Ii8+PC9zdmc+");
   width: 30px;
